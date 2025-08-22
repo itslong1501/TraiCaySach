@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kết quả tìm kiếm sản phẩm</title>
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    :where([class^="ri-"])::before { content: "\f3c2"; }
+  </style>
+</head>
+<body class="bg-white">
+  <!-- Header from index.html -->
+  <header class="bg-white shadow-sm border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <div class="flex items-center">
+          <span class="text-2xl font-['Pacifico'] text-primary">logo</span>
+          <span class="ml-2 text-lg font-semibold text-gray-800">Trái Cây Sạch</span>
+        </div>
+        <!-- Search Bar -->
+        <div class="flex-1 max-w-lg mx-8">
+          <div class="relative flex">
+            <input type="text" placeholder="Tìm kiếm trái cây..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm" id="search-input">
+            <button id="search-btn" class="absolute right-2 top-1/2 -translate-y-1/2 bg-primary text-white px-3 py-1 rounded-lg text-sm hover:bg-primary/90 transition-colors" type="button">
+              <i class="ri-search-line"></i>
+            </button>
+            <div class="absolute inset-y-0 left-0 w-10 h-10 flex items-center justify-center pointer-events-none">
+              <i class="ri-search-line text-gray-400"></i>
+            </div>
+          </div>
+          <div id="search-recommend" class="absolute z-50 bg-white border border-gray-200 rounded-lg shadow-lg mt-2 w-full hidden"></div>
+        </div>
+        <!-- User Actions -->
+        <div class="flex items-center space-x-2">
+          <button class="relative p-2 text-gray-600 hover:text-primary transition-colors" id="cart-icon-btn" style="display: none;">
+            <div class="w-6 h-6 flex items-center justify-center">
+              <i class="ri-shopping-cart-line text-xl"></i>
+            </div>
+          </button>
+          <div class="relative group">
+            <a href="#" class="p-2 text-gray-600 hover:text-primary transition-colors">
+              <div class="w-6 h-6 flex items-center justify-center">
+                <i class="ri-user-line text-xl"></i>
+              </div>
+            </a>
+            <div class="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 group-hover:animate-[slideDown_0.3s_ease-out_forwards] z-50">
+              <!-- User dropdown content will be injected by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="border-t border-gray-100">
+        <div class="flex space-x-8 py-3">
+          <!-- Removed all navigation links as requested -->
+        </div>
+      </nav>
+    </div>
+  </header>
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h1 class="text-3xl font-bold text-primary mb-8">Kết quả tìm kiếm</h1>
+    <div id="search-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    <div id="no-results" class="text-center text-gray-500 mt-8 hidden">Không tìm thấy sản phẩm phù hợp.</div>
+  </main>
+  <!-- Footer from index.html -->
+  
+  
+  
+  
+  <footer style="text-align:center; padding:20px; background:#1a202c; color:#fff; font-size:16px;">
+    © 2025 Trái Cây Sạch.<br>
+    Một sản phẩm của Long và Hùng.<br>
+    Tất cả quyền được bảo lưu.
+  </footer>
+
+
+
+
+  <script>
+    // Danh sách sản phẩm mẫu (có thể lấy từ localStorage hoặc API nếu cần)
+    const products = [
+      {
+        name: "Xoài Cát Hòa Lộc",
+        desc: "1kg",
+        img: "images/XoaiCatHoaiLoc.jpg",
+        price: "89.000đ",
+        url: "product-detail-xoai.html"
+      },
+      {
+        name: "Bơ Sáp Đắk Lắk",
+        desc: "500g",
+        img: "images/BoSapDakLak.jpg",
+        price: "65.000đ",
+        url: "product-detail-bo.html"
+      },
+      {
+        name: "Dâu Tây Đà Lạt",
+        desc: "250g",
+        img: "images/DauTayDaLat.jpg",
+        price: "120.000đ",
+        url: "product-detail-dau.html"
+      },
+      {
+        name: "Thanh Long Ruột Đỏ",
+        desc: "1kg",
+        img: "images/ThanhLongRuotDo.jpg",
+        price: "45.000đ",
+        url: "product-detail-thanhlong.html"
+      },
+      {
+        name: "Cam Sành Hòa Bình",
+        desc: "1kg",
+        img: "images/CamSanhHoaBinh.jpg",
+        price: "35.000đ",
+        url: "product-detail-cam.html"
+      },
+      {
+        name: "Nho Tím Không Hạt",
+        desc: "500g",
+        img: "images/NhoTimKhongHat.jpg",
+        price: "95.000đ",
+        url: "product-detail-nho.html"
+      },
+      {
+        name: "Táo Envy New Zealand",
+        desc: "1kg",
+        img: "images/TaoEnvyNewZealand.jpg",
+        price: "180.000đ",
+        url: "product-detail-tao.html"
+      },
+      {
+        name: "Chuối Tiêu Hữu Cơ",
+        desc: "1 nải",
+        img: "images/ChuoiTieuHuuCo.jpg",
+        price: "25.000đ",
+        url: "product-detail-chuoi.html"
+      }
+    ];
+
+    // Lấy từ khóa tìm kiếm từ query string
+    function getSearchQuery() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("q")?.trim().toLowerCase() || "";
+    }
+
+    function renderResults(query) {
+      const resultsDiv = document.getElementById("search-results");
+      const noResultsDiv = document.getElementById("no-results");
+      resultsDiv.innerHTML = "";
+      const matched = products.filter(p =>
+        p.name.toLowerCase().includes(query) ||
+        p.desc.toLowerCase().includes(query)
+      );
+      if (matched.length === 0) {
+        noResultsDiv.classList.remove("hidden");
+      } else {
+        noResultsDiv.classList.add("hidden");
+        matched.forEach(p => {
+          resultsDiv.innerHTML += `
+            <a href="${p.url}" class="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden group">
+              <div class="relative">
+                <img src="${p.img}" alt="${p.name}" class="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-300" />
+                <span class="absolute top-2 left-2 bg-primary text-white text-xs px-2 py-1 rounded-sm font-medium">Organic</span>
+              </div>
+              <div class="p-4">
+                <h3 class="font-semibold text-gray-900 mb-1">${p.name}</h3>
+                <p class="text-sm text-gray-600 mb-2">${p.desc}</p>
+                <div class="flex items-center justify-between">
+                  <span class="text-lg font-bold text-primary">${p.price}</span>
+                  <button class="bg-primary hover:bg-primary/90 text-white px-3 py-1 rounded-button text-sm transition-colors !rounded-button whitespace-nowrap">
+                    <i class="ri-add-line mr-1"></i>
+                    Thêm
+                  </button>
+                </div>
+              </div>
+            </a>
+          `;
+        });
+      }
+    }
+
+    // Khởi tạo trang kết quả tìm kiếm
+    document.addEventListener("DOMContentLoaded", function () {
+      const query = getSearchQuery();
+      renderResults(query);
+
+      // Search bar on header
+      const searchInput = document.getElementById("search-input");
+      const searchBtn = document.getElementById("search-btn");
+      searchInput.value = query;
+      searchInput.addEventListener("keypress", function(e) {
+        if (e.key === "Enter") {
+          window.location.href = "search.html?q=" + encodeURIComponent(searchInput.value.trim());
+        }
+      });
+      searchBtn.addEventListener("click", function () {
+        window.location.href = "search.html?q=" + encodeURIComponent(searchInput.value.trim());
+      });
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trái Cây Sạch - Cửa hàng trái cây tươi ngon</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#10b981",
+              secondary: "#f59e0b",
+            },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-white">
+    <!-- Header (từ index.html) -->
+    <header class="bg-white shadow-sm border-b border-gray-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <!-- Logo -->
+          <a href="index.html" class="flex items-center">
+  <img src="images/logo.png" alt="Logo Trái Cây Sạch" class="h-8 w-auto">
+  <span class="ml-2 text-lg font-semibold text-gray-800">Trái Cây Sạch</span>
+</a>
+
+          <!-- Search Bar -->
+          <div class="flex-1 max-w-lg mx-8">
+            <div class="relative flex">
+              <input type="text" placeholder="Tìm kiếm trái cây..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm" id="search-input">
+              <button id="search-btn" class="absolute right-2 top-1/2 -translate-y-1/2 bg-primary text-white px-3 py-1 rounded-lg text-sm hover:bg-primary/90 transition-colors" type="button">
+                <i class="ri-search-line"></i>
+              </button>
+              <div class="absolute inset-y-0 left-0 w-10 h-10 flex items-center justify-center pointer-events-none">
+                <i class="ri-search-line text-gray-400"></i>
+              </div>
+              <!-- Recommend box: same width and style as search box -->
+              <div id="search-recommend" class="absolute left-0 top-full mt-2 w-full bg-white border border-gray-300 rounded-lg shadow-xl z-50 hidden transition-all duration-200" style="min-width: 100%;">
+                <!-- Recommendations will be injected by JS -->
+              </div>
+            </div>
+          </div>
+          <!-- User Actions -->
+          <div class="flex items-center space-x-2">
+            <!-- Cart Icon - Hide by default, show only when logged in -->
+            <button class="relative p-2 text-gray-600 hover:text-primary transition-colors" id="cart-icon-btn" style="display: none;">
+              <div class="w-6 h-6 flex items-center justify-center">
+                <i class="ri-shopping-cart-line text-xl"></i>
+              </div>
+            </button>
+
+            <!-- User Icon -->
+            <div class="relative group">
+              <a href="login.html" id="user-icon-link" class="p-2 text-gray-600 hover:text-primary transition-colors">
+                <div class="w-6 h-6 flex items-center justify-center">
+                  <i class="ri-user-line text-xl"></i>
+                </div>
+              </a>
+              <div class="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 group-hover:animate-[slideDown_0.3s_ease-out_forwards] z-50">
+  <span id="user-greeting" class="block px-4 py-2 text-sm text-gray-700">
+    Xin chào, <strong class="text-primary">Khách</strong>
+  </span>
+</div>
+
+        <!-- User dropdown content will be injected by JS -->
+      </div>
+    </div>
+          </div>
+
+        </div>
+        <!-- Navigation -->
+        <nav class="border-t border-gray-100">
+          <div class="flex space-x-8 py-3">
+            <!-- Removed all navigation links as requested -->
+          </div>
+        </nav>
+    </header>
+    <!-- === MAIN (phần bạn gửi) === -->
+    <!-- Main -->
+    <!-- Main -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pt-8">
+  <h1 class="text-3xl font-bold text-primary mb-8">Trái Cây Theo Mùa</h1>
+
+  <!-- NOTE: thêm id="products" để các script (search, disable, v.v.) hoạt động -->
+  <div id="products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- Ví dụ 1 sản phẩm (bọc trong <a> dẫn tới trang chi tiết) -->
+    <a href="product-detail-xoai.html" class="block">
+      <div class="bg-white rounded-lg shadow-sm overflow-hidden group flex flex-col">
+        <div class="relative">
+          <img src="images/XoaiCatHoaiLoc.jpg" alt="Xoài cát Hòa Lộc" class="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-300">
+          <span class="absolute top-3 left-3 bg-[#10b981] text-white text-xs font-semibold px-3 py-1 rounded-md shadow">Organic</span>
+        </div>
+        <div class="p-4 flex flex-col flex-1 justify-between">
+          <div>
+            <h3 class="font-semibold text-gray-900 text-base mb-1">Xoài Cát Hòa Lộc</h3>
+            <div class="text-gray-500 text-sm mb-2">1kg</div>
+          </div>
+          <div class="flex items-center justify-between mt-2">
+            <span class="text-lg font-bold text-primary">89.000đ</span>
+            <button class="add-to-cart-btn bg-[#10b981] hover:bg-[#22c55e] text-white px-4 py-2 rounded-md font-semibold flex items-center gap-1 transition-colors">
+              <i class="ri-add-line"></i> Thêm
+            </button>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Sản phẩm 2 -->
+    <a href="product-detail-bo.html" class="block">
+      <div class="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden group flex flex-col">
+        <div class="relative">
+          <img src="images/BoSapDakLak.jpg" alt="Bơ sáp Đắk Lắk" class="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-300">
+          <span class="absolute top-3 left-3 bg-[#10b981] text-white text-xs font-semibold px-3 py-1 rounded-md shadow">Organic</span>
+        </div>
+        <div class="p-4 flex flex-col flex-1 justify-between">
+          <div>
+            <h3 class="font-semibold text-gray-900 text-base mb-1">Bơ Sáp Đắk Lắk</h3>
+            <div class="text-gray-500 text-sm mb-2">1kg</div>
+          </div>
+          <div class="flex items-center justify-between mt-2">
+            <span class="text-lg font-bold text-primary">65.000đ</span>
+            <button class="add-to-cart-btn bg-[#10b981] hover:bg-[#22c55e] text-white px-3 py-1 rounded-md font-semibold flex items-center gap- transition-colors">
+              <i class="ri-add-line"></i> Thêm
+            </button>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Sản phẩm 3 -->
+    <a href="product-detail-dau.html" class="block">
+      <div class="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden group flex flex-col">
+        <div class="relative">
+          <img src="images/DauTayDaLat.jpg" alt="Dâu tây Đà Lạt" class="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-300">
+          <span class="absolute top-3 left-3 bg-[#10b981] text-white text-xs font-semibold px-3 py-1 rounded-md shadow">Organic</span>
+        </div>
+        <div class="p-4 flex flex-col flex-1 justify-between">
+          <div>
+            <h3 class="font-semibold text-gray-900 text-base mb-1">Dâu Tây Đà Lạt</h3>
+            <div class="text-gray-500 text-sm mb-2">1kg</div>
+          </div>
+          <div class="flex items-center justify-between mt-2">
+            <span class="text-lg font-bold text-primary">120.000đ</span>
+            <button class="add-to-cart-btn bg-[#10b981] hover:bg-[#22c55e] text-white px-3 py-1 rounded-md font-semibold flex items-center gap- transition-colors">
+              <i class="ri-add-line"></i> Thêm
+            </button>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Sản phẩm 4 -->
+    <a href="product-detail-thanhlong.html" class="block">
+      <div class="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden group flex flex-col">
+        <div class="relative">
+          <img src="images/ThanhLongRuotDo.jpg" alt="Thanh long ruột đỏ" class="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-300">
+          <span class="absolute top-3 left-3 bg-[#10b981] text-white text-xs font-semibold px-3 py-1 rounded-md shadow">Organic</span>
+        </div>
+        <div class="p-4 flex flex-col flex-1 justify-between">
+          <div>
+            <h3 class="font-semibold text-gray-900 text-base mb-1">Thanh Long Ruột Đỏ</h3>
+            <div class="text-gray-500 text-sm mb-2">1kg</div>
+          </div>
+          <div class="flex items-center justify-between mt-2">
+            <span class="text-lg font-bold text-primary">45.000đ</span>
+            <button class="add-to-cart-btn bg-[#10b981] hover:bg-[#22c55e] text-white px-3 py-1 rounded-md font-semibold flex items-center gap- transition-colors">
+              <i class="ri-add-line"></i> Thêm
+            </button>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Sản phẩm 5 -->
+    <a href="product-detail-cam.html" class="block">
+      <div class="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden group flex flex-col">
+        <div class="relative">
+          <img src="images/CamSanhHoaBinh.jpg" alt="Cam sành Hòa Bình" class="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-300">
+          <span class="absolute top-3 left-3 bg-[#10b981] text-white text-xs font-semibold px-3 py-1 rounded-md shadow">Organic</span>
+        </div>
+        <div class="p-4 flex flex-col flex-1 justify-between">
+          <div>
+            <h3 class="font-semibold text-gray-900 text-base mb-1">Cam Sành Hòa Bình</h3>
+            <div class="text-gray-500 text-sm mb-2">1kg</div>
+          </div>
+          <div class="flex items-center justify-between mt-2">
+            <span class="text-lg font-bold text-primary">35.000đ</span>
+            <button class="add-to-cart-btn bg-[#10b981] hover:bg-[#22c55e] text-white px-3 py-1 rounded-md font-semibold flex items-center gap- transition-colors">
+              <i class="ri-add-line"></i> Thêm
+            </button>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Sản phẩm 6 -->
+    <a href="product-detail-nho.html" class="block">
+      <div class="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden group flex flex-col">
+        <div class="relative">
+          <img src="images/NhoTimKhongHat.jpg" alt="Nho tím không hạt" class="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-300">
+          <span class="absolute top-3 left-3 bg-[#10b981] text-white text-xs font-semibold px-3 py-1 rounded-md shadow">Organic</span>
+        </div>
+        <div class="p-4 flex flex-col flex-1 justify-between">
+          <div>
+            <h3 class="font-semibold text-gray-900 text-base mb-1">Nho Tím Không Hạt</h3>
+            <div class="text-gray-500 text-sm mb-2">1kg</div>
+          </div>
+          <div class="flex items-center justify-between mt-2">
+            <span class="text-lg font-bold text-primary">95.000đ</span>
+            <button class="add-to-cart-btn bg-[#10b981] hover:bg-[#22c55e] text-white px-3 py-1 rounded-md font-semibold flex items-center gap- transition-colors">
+              <i class="ri-add-line"></i> Thêm
+            </button>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Sản phẩm 7 -->
+    <a href="product-detail-tao.html" class="block">
+      <div class="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden group flex flex-col">
+        <div class="relative">
+          <img src="images/TaoEnvyNewZealand.jpg" alt="Táo Envy New Zealand" class="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-300">
+          <span class="absolute top-3 left-3 bg-[#10b981] text-white text-xs font-semibold px-3 py-1 rounded-md shadow">Organic</span>
+        </div>
+        <div class="p-4 flex flex-col flex-1 justify-between">
+          <div>
+            <h3 class="font-semibold text-gray-900 text-base mb-1">Táo Envy New Zealand</h3>
+            <div class="text-gray-500 text-sm mb-2">1kg</div>
+          </div>
+          <div class="flex items-center justify-between mt-2">
+            <span class="text-lg font-bold text-primary">180.000đ</span>
+            <button class="add-to-cart-btn bg-[#10b981] hover:bg-[#22c55e] text-white px-3 py-1 rounded-md font-semibold flex items-center gap- transition-colors">
+              <i class="ri-add-line"></i> Thêm
+            </button>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- Sản phẩm 8 -->
+    <a href="product-detail-chuoi.html" class="block">
+      <div class="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden group flex flex-col">
+        <div class="relative">
+          <img src="images/ChuoiTieuHuuCo.jpg" alt="Chuối tiêu hữu cơ" class="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-300">
+          <span class="absolute top-3 left-3 bg-[#10b981] text-white text-xs font-semibold px-3 py-1 rounded-md shadow">Organic</span>
+        </div>
+        <div class="p-4 flex flex-col flex-1 justify-between">
+          <div>
+            <h3 class="font-semibold text-gray-900 text-base mb-1">Chuối Tiêu Hữu Cơ</h3>
+            <div class="text-gray-500 text-sm mb-2">500g</div>
+          </div>
+          <div class="flex items-center justify-between mt-2">
+            <span class="text-lg font-bold text-primary">25.000đ</span>
+            <button class="add-to-cart-btn bg-[#10b981] hover:bg-[#22c55e] text-white px-3 py-1 rounded-md font-semibold flex items-center gap- transition-colors">
+              <i class="ri-add-line"></i> Thêm
+            </button>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+</main>
+
+
+    <!-- Footer (giữ như trong index.html) -->
+    <footer style="text-align:center; padding:20px; background:#1a202c; color:#fff; font-size:16px;">
+      © 2025 Trái Cây Sạch.<br>
+      Một sản phẩm của Long và Hùng.<br>
+      Tất cả quyền được bảo lưu.
+    </footer>
+
+    <!-- ************* SCRIPTS (giữ nguyên logic từ index.html) ************* -->
+    <!-- Cart Modal -->
+  <div id="cart-modal" class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center hidden">
+    <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative">
+      <button id="close-cart" class="absolute top-2 right-2 text-gray-400 hover:text-primary text-2xl">×</button>
+      <h2 class="text-xl font-bold mb-4 text-primary">Giỏ Hàng</h2>
+      <div id="cart-items" class="space-y-4 max-h-60 overflow-y-auto"></div>
+      <div class="flex justify-between items-center mt-6 border-t pt-4">
+        <span class="font-semibold">Tổng cộng:</span>
+        <span id="cart-total" class="text-lg font-bold text-primary">0đ</span>
+      </div>
+      <button id="checkout-btn" class="w-full mt-4 bg-secondary hover:bg-secondary/90 text-white py-2 rounded-button font-semibold transition-colors">
+        Thanh toán
+      </button>
+      <button id="pay-btn" class="w-full mt-2 bg-primary hover:bg-primary/90 text-white py-2 rounded-button font-semibold transition-colors">
+        Thanh toán qua VNPay
+      </button>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast-notify" class="fixed top-6 right-6 z-[9999] bg-primary text-white px-6 py-3 rounded-lg shadow-lg flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300"></div>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const username = localStorage.getItem("username");
+    const userGreeting = document.getElementById("user-greeting");
+    const userIconLink = document.getElementById("user-icon-link");
+
+    if (username) {
+      userGreeting.innerHTML = `Xin chào, <strong class="text-primary">${username}</strong>`;
+      userIconLink.href = "#"; // Hoặc trang profile nếu có
+    } else {
+      userGreeting.innerHTML = `Xin chào, <strong class="text-primary">Khách</strong>`;
+      userIconLink.href = "login.html";
+    }
+  });
+  </script>
+
+  <script>
+    // Notification function
+    function showToast(message) {
+      const toast = document.getElementById("toast-notify");
+      toast.textContent = message;
+      toast.classList.remove("opacity-0", "pointer-events-none");
+      toast.classList.add("opacity-100");
+      setTimeout(() => {
+        toast.classList.add("opacity-0");
+        toast.classList.remove("opacity-100");
+      }, 1800);
+    }
+  </script>
+  <script id="cart-enhanced">
+    document.addEventListener("DOMContentLoaded", function () {
+      // Cart modal elements
+      const cartModal = document.getElementById("cart-modal");
+      const cartItemsDiv = document.getElementById("cart-items");
+      const cartTotalSpan = document.getElementById("cart-total");
+      const checkoutBtn = document.getElementById("checkout-btn");
+      const closeCartBtn = document.getElementById("close-cart");
+      const cartIconBtn = document.querySelector('button:has(i.ri-shopping-cart-line)');
+      const payBtn = document.getElementById("pay-btn");
+
+      // Helper: Get cart from localStorage
+      function getCart() {
+        return JSON.parse(localStorage.getItem("cart") || "[]");
+      }
+      // Helper: Save cart to localStorage
+      function saveCart(cart) {
+        localStorage.setItem("cart", JSON.stringify(cart));
+      }
+      // Helper: Format currency
+      function formatVND(amount) {
+        return amount.toLocaleString("vi-VN") + "đ";
+      }
+      // Show cart modal
+      if (cartIconBtn) {
+        cartIconBtn.addEventListener("click", function () {
+          renderCart();
+          cartModal.classList.remove("hidden");
+        });
+      }
+      // Close cart modal
+      closeCartBtn.addEventListener("click", function () {
+        cartModal.classList.add("hidden");
+      });
+      // Render cart items
+      function renderCart() {
+        const cart = getCart();
+        cartItemsDiv.innerHTML = "";
+        let total = 0;
+        if (cart.length === 0) {
+          cartItemsDiv.innerHTML = '<p class="text-gray-500 text-center">Giỏ hàng trống.</p>';
+        } else {
+          cart.forEach((item, idx) => {
+            const itemTotal = item.price * item.qty;
+            total += itemTotal;
+            cartItemsDiv.innerHTML += `
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="font-semibold">${item.name}</div>
+                  <div class="text-sm text-gray-500 mb-2">${item.qty} x ${formatVND(item.price)}</div>
+                </div>
+                <button data-idx="${idx}" class="remove-item text-red-500 hover:underline text-sm">Xóa</button>
+              </div>
+            `;
+          });
+        }
+        cartTotalSpan.textContent = formatVND(total);
+        // Remove item
+        cartItemsDiv.querySelectorAll(".remove-item").forEach(btn => {
+          btn.onclick = function () {
+            const idx = +this.dataset.idx;
+            const cart = getCart();
+            cart.splice(idx, 1);
+            saveCart(cart);
+            renderCart();
+          };
+        });
+      }
+      // Checkout
+      checkoutBtn.addEventListener("click", function () {
+        if (getCart().length === 0) return alert("Giỏ hàng trống!");
+        alert("Thanh toán thành công! Cảm ơn bạn đã mua hàng.");
+        localStorage.removeItem("cart");
+        renderCart();
+        cartModal.classList.add("hidden");
+      });
+
+      // Thanh toán qua VNPay (giả lập)
+      payBtn.addEventListener("click", function () {
+        if (getCart().length === 0) return alert("Giỏ hàng trống!");
+        showToast("Đang chuyển hướng tới VNPay...");
+        setTimeout(() => {
+          alert("Thanh toán VNPay thành công! Cảm ơn bạn đã mua hàng.");
+          localStorage.removeItem("cart");
+          renderCart();
+          cartModal.classList.add("hidden");
+        }, 1500);
+      });
+
+      // Add to cart logic (override old logic)
+      document.querySelectorAll("button:has(i.ri-add-line)").forEach((button) => {
+        button.addEventListener("click", function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          const productCard = this.closest(".bg-white");
+          const name = productCard.querySelector("h3").textContent.trim();
+          const priceText = productCard.querySelector(".text-lg.text-primary").textContent.replace(/[^\d]/g, "");
+          const price = parseInt(priceText, 10);
+          let cart = getCart();
+          const idx = cart.findIndex(item => item.name === name);
+          if (idx > -1) {
+            cart[idx].qty += 1;
+          } else {
+            cart.push({ name, price, qty: 1 });
+          }
+          saveCart(cart);
+          showToast("Đã thêm vào giỏ hàng!");
+          this.innerHTML = '<i class="ri-check-line mr-1"></i>Đã thêm';
+          this.classList.add("bg-green-500");
+          setTimeout(() => {
+            this.innerHTML = '<i class="ri-add-line mr-1"></i>Thêm';
+            this.classList.remove("bg-green-500");
+          }, 2000);
+        });
+      });
+
+      // On load, update cart counter
+    });
+  </script>
+
+  <script id="search-functionality">
+    document.addEventListener("DOMContentLoaded", function () {
+      const searchInput = document.getElementById("search-input");
+      const searchBtn = document.getElementById("search-btn");
+      const productsGrid = document.getElementById("products");
+      const recommendBox = document.getElementById("search-recommend");
+
+      function getProducts() {
+        const productUrlMap = {
+          "Xoài Cát Hòa Lộc": "product-detail-xoai.html",
+          "Bơ Sáp Đắk Lắk": "product-detail-bo.html",
+          "Dâu Tây Đà Lạt": "product-detail-dau.html",
+          "Thanh Long Ruột Đỏ": "product-detail-thanhlong.html",
+          "Cam Sành Hòa Bình": "product-detail-cam.html",
+          "Nho Tím Không Hạt": "product-detail-nho.html",
+          "Táo Envy New Zealand": "product-detail-tao.html",
+          "Chuối Tiêu Hữu Cơ": "product-detail-chuoi.html"
+        };
+        return Array.from(productsGrid ? productsGrid.querySelectorAll("a > div") : []).map(card => {
+          const name = card.querySelector("h3")?.textContent.trim() || "";
+          return {
+            card,
+            name: name,
+            desc: card.querySelector("p.text-sm.text-gray-600")?.textContent.trim() || "",
+            img: card.querySelector("img")?.src || "",
+            price: card.querySelector(".text-lg.text-primary")?.textContent.trim() || "",
+            url: productUrlMap[name]
+          }
+        });
+      }
+
+      function showRecommendations(query) {
+        const products = getProducts();
+        const matched = products.filter(p =>
+          p.name.toLowerCase().includes(query) ||
+          p.desc.toLowerCase().includes(query)
+        );
+        if (query && matched.length > 0) {
+          recommendBox.innerHTML = matched.slice(0, 5).map(p => `
+            <a href="${p.url}" class="flex items-center gap-3 px-4 py-3 hover:bg-primary/10 cursor-pointer transition-all rounded-lg group">
+              <img src="${p.img}" alt="${p.name}" class="w-12 h-12 object-cover rounded-lg border" />
+              <div class="flex-1 min-w-0">
+                <div class="font-semibold text-primary truncate group-hover:underline">${p.name}</div>
+                <div class="text-xs text-gray-500 truncate">${p.price}</div>
+              </div>
+            </a>
+          `).join("");
+          recommendBox.classList.remove("hidden");
+        } else {
+          recommendBox.classList.add("hidden");
+          recommendBox.innerHTML = "";
+        }
+      }
+
+      searchInput && searchInput.addEventListener("input", function () {
+        const query = this.value.trim().toLowerCase();
+        showRecommendations(query);
+      });
+
+      searchBtn && searchBtn.addEventListener("click", function () {
+        const query = searchInput.value.trim().toLowerCase();
+        showRecommendations(query);
+        productsGrid && productsGrid.querySelectorAll(".bg-white").forEach(card => {
+          const name = card.querySelector("h3")?.textContent.toLowerCase() || "";
+          const desc = card.querySelector("p.text-sm.text-gray-600")?.textContent.toLowerCase() || "";
+          if (name.includes(query) || desc.includes(query)) {
+            card.style.display = "";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+
+      // This event listener is no longer needed as the recommendations are now anchor tags.
+
+      document.addEventListener("click", function (e) {
+        if (recommendBox && !recommendBox.contains(e.target) && e.target !== searchInput) {
+          recommendBox.classList.add("hidden");
+        }
+      });
+
+      searchInput && searchInput.addEventListener("keypress", function(e) {
+        if (e.key === "Enter") {
+          searchBtn.click();
+        }
+      });
+    });
+  </script>
+
+  <script id="cart-functionality">
+    document.addEventListener("DOMContentLoaded", function () {
+      const addToCartButtons = document.querySelectorAll(
+        "button:has(i.ri-add-line)",
+      );
+      let cartCount = 3;
+      addToCartButtons.forEach((button) => {
+        button.addEventListener("click", function () {
+          cartCount++;
+          const productName =
+            this.closest(".bg-white").querySelector("h3").textContent;
+          console.log("Đã thêm vào giỏ hàng:", productName);
+          this.innerHTML = '<i class="ri-check-line mr-1"></i>Đã thêm';
+          this.classList.add("bg-green-500");
+          setTimeout(() => {
+            this.innerHTML = '<i class="ri-add-line mr-1"></i>Thêm';
+            this.classList.remove("bg-green-500");
+          }, 2000);
+        });
+      });
+    });
+  </script>
+
+  <script id="newsletter-subscription">
+    document.addEventListener("DOMContentLoaded", function () {
+      const newsletterForm = document.querySelector(
+        'footer .flex:has(input[type="email"])',
+      );
+      if (!newsletterForm) return;
+      const emailInput = newsletterForm.querySelector('input[type="email"]');
+      const submitButton = newsletterForm.querySelector("button");
+      submitButton.addEventListener("click", function (e) {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        if (email && email.includes("@")) {
+          console.log("Đăng ký newsletter:", email);
+          emailInput.value = "";
+          this.innerHTML = '<i class="ri-check-line"></i>';
+          this.classList.add("bg-green-500");
+          setTimeout(() => {
+            this.innerHTML = '<i class="ri-send-plane-line"></i>';
+            this.classList.remove("bg-green-500");
+          }, 2000);
+        } else {
+          alert("Vui lòng nhập email hợp lệ");
+        }
+      });
+      emailInput.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          submitButton.click();
+        }
+      });
+    });
+  </script>
+
+  <script id="show-customer-info">
+    document.addEventListener("DOMContentLoaded", function () {
+      // Check if user is logged in
+      const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+      const userIcon = document.querySelector(".ri-user-line");
+      const userDropdown = userIcon?.closest(".relative.group")?.querySelector(".absolute");
+      const cartIconBtn = document.getElementById("cart-icon-btn");
+
+      if (currentUser && userDropdown) {
+        // Show cart icon if logged in
+        if (cartIconBtn) cartIconBtn.style.display = "inline-block";
+        // Replace greeting and login/register links with user info
+        userDropdown.innerHTML = `
+          <div class="px-4 py-2 border-b border-gray-100">
+            <p class="text-sm text-gray-600">Xin chào,</p>
+            <p class="text-sm font-medium text-primary">${currentUser.name || currentUser.email || currentUser.phone}</p>
+          </div>
+          <a href="#" id="logout-btn" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+            <i class="ri-logout-box-line mr-2"></i>Đăng xuất
+          </a>
+        `;
+        document.getElementById("logout-btn").onclick = function () {
+          localStorage.removeItem("currentUser");
+          location.reload();
+        };
+      } else {
+        // Hide cart icon if not logged in
+        if (cartIconBtn) cartIconBtn.style.display = "none";
+        // Show sign in and sign up options when not logged in
+        if (userDropdown) {
+          userDropdown.innerHTML = `
+            <a href="login.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+              <i class="ri-login-box-line mr-2"></i>Đăng nhập
+            </a>
+            <a href="login.html#register" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+              <i class="ri-user-add-line mr-2"></i>Đăng ký
+            </a>
+          `;
+        }
+      }
+    });
+  </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const buyNowBtn = document.getElementById("hero-buy-now");
+      const featuredSection = document.getElementById("featured-products");
+      if (buyNowBtn && featuredSection) {
+        buyNowBtn.addEventListener("click", function () {
+          featuredSection.scrollIntoView({ behavior: "smooth" });
+        });
+      }
+    });
+  </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const sections = document.querySelectorAll(".fade-in-section");
+      const options = {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.1
+      };
+      const observer = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          } else {
+            entry.target.classList.remove("is-visible");
+          }
+        });
+      }, options);
+      sections.forEach(section => {
+        observer.observe(section);
+      });
+    });
+  </script>
+
+  <script id="login-required">
+  document.addEventListener("DOMContentLoaded", function () {
+    function requireLogin(e) {
+      const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+      if (!currentUser) {
+        e.preventDefault();
+        showToast("Vui lòng đăng nhập để sử dụng chức năng này!");
+        setTimeout(() => {
+          window.location.href = "login.html";
+        }, 1200);
+        return false;
+      }
+      return true;
+    }
+
+    // Intercept all "Thêm" buttons
+    document.querySelectorAll('button:has(i.ri-add-line)').forEach(btn => {
+      btn.addEventListener("click", function (e) {
+        if (!requireLogin(e)) return;
+        // ...existing add-to-cart logic...
+      }, true);
+    });
+
+    // Intercept category cards and "Xem thêm" buttons
+    document.querySelectorAll("#categories > div, #categories button").forEach(card => {
+      card.addEventListener("click", function (e) {
+        if (!requireLogin(e)) return;
+        // ...existing navigation logic...
+      }, true);
+    });
+  });
+  </script>
+
+  <script id="restrict-actions-when-not-logged-in">
+  document.addEventListener("DOMContentLoaded", function () {
+    const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+    if (!currentUser) {
+      // Prevent click on category cards and their buttons
+      document.querySelectorAll("#categories > div, #categories button").forEach(el => {
+        el.addEventListener("click", function(e) {
+          e.preventDefault();
+          showToast("Vui lòng đăng nhập để sử dụng chức năng này!");
+          setTimeout(() => { window.location.href = "login.html"; }, 1200);
+        }, true);
+      });
+      // Prevent click on all "Thêm" buttons
+      document.querySelectorAll('button:has(i.ri-add-line)').forEach(btn => {
+        btn.addEventListener("click", function(e) {
+          e.preventDefault();
+          showToast("Vui lòng đăng nhập để sử dụng chức năng này!");
+          setTimeout(() => { window.location.href = "login.html"; }, 1200);
+        }, true);
+      });
+      // Prevent click on product detail links
+      document.querySelectorAll("#products > a").forEach(link => {
+        link.addEventListener("click", function(e) {
+          e.preventDefault();
+          showToast("Vui lòng đăng nhập để sử dụng chức năng này!");
+          setTimeout(() => { window.location.href = "login.html"; }, 1200);
+        }, true);
+      });
+    }
+  });
+  </script>
+
+  <script id="disable-product-detail-when-not-logged-in">
+  document.addEventListener("DOMContentLoaded", function () {
+    const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+    if (!currentUser) {
+      // Disable all product detail links
+      document.querySelectorAll("#products > a").forEach(link => {
+        link.style.pointerEvents = "none";
+        link.style.opacity = "0.6";
+        link.style.cursor = "not-allowed";
+      });
+    }
+  });
+  </script>
+
+  <script id="restrict-category-access-when-not-logged-in">
+  document.addEventListener("DOMContentLoaded", function () {
+    const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+    if (!currentUser) {
+      // Prevent click on category cards and their buttons
+      document.querySelectorAll("#categories > div, #categories button").forEach(el => {
+        el.addEventListener("click", function(e) {
+          e.preventDefault();
+          showToast("Vui lòng đăng nhập để sử dụng chức năng này!");
+          setTimeout(() => { window.location.href = "login.html"; }, 1200);
+        }, true);
+      });
+    }
+  });
+  </script>
+
+  <script id="disable-add-button-when-not-logged-in">
+  document.addEventListener("DOMContentLoaded", function () {
+    const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+    if (!currentUser) {
+      document.querySelectorAll('button:has(i.ri-add-line)').forEach(btn => {
+        btn.disabled = true;
+        btn.classList.add("bg-gray-300", "text-gray-400", "cursor-not-allowed");
+        btn.classList.remove("bg-primary", "hover:bg-primary/90");
+        btn.innerHTML = '<i class="ri-lock-line mr-1"></i> Đăng nhập để mua';
+      });
+    }
+  });
+  </script>
+
+  <script id="category-login-notify">
+  document.addEventListener("DOMContentLoaded", function () {
+    const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+    if (!currentUser) {
+      document.querySelectorAll("#categories > div, #categories button").forEach(card => {
+        card.addEventListener("click", function(e) {
+          e.preventDefault();
+          showToast("Vui lòng đăng nhập để sử dụng chức năng này!");
+          setTimeout(() => { window.location.href = "login.html"; }, 1200);
+        }, true);
+      });
+    }
+  });
+  </script>
+
+  <script id="disable-xem-them-when-not-logged-in">
+  document.addEventListener("DOMContentLoaded", function () {
+    const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+    if (!currentUser) {
+      // Only disable "Xem thêm" buttons in categories, not the whole card
+      document.querySelectorAll("#categories button").forEach(btn => {
+        btn.disabled = true;
+        btn.classList.add("bg-gray-300", "text-gray-400", "cursor-not-allowed");
+        btn.classList.remove("text-primary", "hover:text-primary/80");
+        btn.innerHTML = '<i class="ri-lock-line mr-1"></i> Đăng nhập để xem';
+      });
+    }
+  });
+  </script>
+
+  <script id="disable-product-card-click-when-not-logged-in">
+  document.addEventListener("DOMContentLoaded", function () {
+    const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+    if (!currentUser) {
+      // Prevent click on product detail links, but do NOT fade or change style
+      document.querySelectorAll("#products > a").forEach(link => {
+        link.addEventListener("click", function(e) {
+          e.preventDefault();
+          showToast("Vui lòng đăng nhập để sử dụng chức năng này!");
+          setTimeout(() => { window.location.href = "login.html"; }, 1200);
+        }, true);
+        // Remove any style changes
+        link.style.opacity = "";
+        link.style.pointerEvents = "";
+        link.style.cursor = "";
+      });
+    }
+  });
+  </script>
+
+  <script id="prevent-add-to-cart-when-not-logged-in">
+  document.addEventListener("DOMContentLoaded", function () {
+    const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+    if (!currentUser) {
+      document.querySelectorAll('button:has(i.ri-add-line)').forEach(btn => {
+        btn.addEventListener("click", function(e) {
+          e.preventDefault();
+          showToast("Vui lòng đăng nhập để sử dụng chức năng này!");
+          setTimeout(() => { window.location.href = "login.html"; }, 1200);
+        }, true);
+      });
+    }
+  });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="vi"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bơ - Trái Cây Sạch</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#10b981",
+              secondary: "#f59e0b",
+            },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <!-- Logo -->
+          <a href="index.html" class="flex items-center">
+            <img src="images/logo.png" alt="Logo Trái Cây Sạch" class="h-8 w-auto">
+            <span class="ml-2 text-lg font-semibold text-gray-800">Trái Cây Sạch</span>
+          </a>
+          <!-- Search Bar -->
+          <div class="flex-1 max-w-lg mx-8">
+            <div class="relative flex">
+              <input type="text" placeholder="Tìm kiếm trái cây..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm" id="search-input">
+              <button id="search-btn" class="absolute right-2 top-1/2 -translate-y-1/2 bg-primary text-white px-3 py-1 rounded-lg text-sm hover:bg-primary/90 transition-colors" type="button">
+                <i class="ri-search-line"></i>
+              </button>
+              <div class="absolute inset-y-0 left-0 w-10 h-10 flex items-center justify-center pointer-events-none">
+                <i class="ri-search-line text-gray-400"></i>
+              </div>
+            </div>
+          </div>
+          <!-- User Actions -->
+          <div class="flex items-center space-x-2">
+            <button class="relative p-2 text-gray-600 hover:text-primary transition-colors" id="cart-icon-btn" style="display: none;">
+              <div class="w-6 h-6 flex items-center justify-center">
+                <i class="ri-shopping-cart-line text-xl"></i>
+              </div>
+            </button>
+            <div class="relative group">
+              <a href="#" class="p-2 text-gray-600 hover:text-primary transition-colors">
+                <div class="w-6 h-6 flex items-center justify-center">
+                  <i class="ri-user-line text-xl"></i>
+                </div>
+              </a>
+              <div class="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                <span id="user-greeting" class="block px-4 py-2 text-sm text-gray-700">
+                  Xin chào, <strong class="text-primary">Khách</strong>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <!-- Product Image -->
+                    <div class="p-8">
+                        <img src="images/BoSapDakLak.jpg" alt="Bơ Sáp Đắk Lắk" class="w-full h-auto object-cover rounded-lg">
+                    </div>
+                    <!-- Product Details -->
+                    <div class="p-8 flex flex-col justify-center">
+                        <h1 class="text-4xl font-bold text-gray-900 mb-4">Bơ Sáp Đắk Lắk</h1>
+                        <p class="text-gray-600 mb-6">
+                            Bơ Sáp Đắk Lắk là một loại trái cây nhiệt đới được trồng chủ yếu tại Đắk Lắk, Việt Nam. Bơ có vỏ xanh, thịt màu vàng và có hương vị thơm ngon đặc trưng. Đây là một loại trái cây giàu chất dinh dưỡng và chất chống oxy hóa.
+                        </p>
+                        <div class="flex items-center mb-6">
+                            <span class="text-3xl font-bold text-primary mr-4">150.000đ</span>
+                            <span class="text-gray-500 text-lg">/ 1kg</span>
+                        </div>
+                        <div class="flex items-center mb-8">
+                            <label for="quantity" class="mr-4 font-semibold">Số lượng:</label>
+                            <input type="number" id="quantity" name="quantity" value="1" min="1" class="w-20 p-2 border border-gray-300 rounded-lg text-center">
+                        </div>
+                        <button id="add-to-cart-detail-btn" class="w-full bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-button font-semibold transition-colors !rounded-button whitespace-nowrap">
+                            <i class="ri-shopping-cart-line mr-2"></i>
+                            Thêm vào giỏ hàng
+                        </button>
+                    </div>
+                </div>
+                <!-- Product Description -->
+                <div class="px-8 pb-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 border-t pt-8">Mô tả sản phẩm</h2>
+                    <p class="text-gray-600">
+                        Bơ Sáp Đắk Lắk được trồng tại các vùng nhiệt đới của Đắk Lắk, nơi có khí hậu thích hợp cho sự phát triển của loại trái cây này. Quả bơ chứa nhiều vitamin, khoáng chất và chất chống oxy hóa, giúp tăng cường hệ miễn dịch và bảo vệ cơ thể khỏi các bệnh tật.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="text-align:center; padding:20px; background:#1a202c; color:#fff; font-size:16px;" class="mt-auto">
+    © 2025 Trái Cây Sạch.<br>
+    Một sản phẩm của Long và Hùng.<br>
+    Tất cả quyền được bảo lưu.
+  </footer>
+
+<!-- Cart Modal -->
+<div id="cart-modal" class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center hidden">
+  <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative">
+    <button id="close-cart" class="absolute top-2 right-2 text-gray-400 hover:text-primary text-2xl">×</button>
+    <h2 class="text-xl font-bold mb-4 text-primary">Giỏ Hàng</h2>
+    <div id="cart-items" class="space-y-4 max-h-60 overflow-y-auto"></div>
+    <div class="flex justify-between items-center mt-6 border-t pt-4">
+      <span class="font-semibold">Tổng cộng:</span>
+      <span id="cart-total" class="text-lg font-bold text-primary">0đ</span>
+    </div>
+    <button id="checkout-btn" class="w-full mt-4 bg-secondary hover:bg-secondary/90 text-white py-2 rounded-button font-semibold transition-colors">
+      Thanh toán
+    </button>
+    <button id="pay-btn" class="w-full mt-2 bg-primary hover:bg-primary/90 text-white py-2 rounded-button font-semibold transition-colors">
+      Thanh toán qua VNPay
+    </button>
+  </div>
+</div>
+
+<!-- Notification Toast -->
+<div id="toast-notify" class="fixed top-6 right-6 z-[9999] bg-primary text-white px-6 py-3 rounded-lg shadow-lg flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const username = localStorage.getItem("username");
+  const userGreeting = document.getElementById("user-greeting");
+  const userIconLink = document.getElementById("user-icon-link");
+
+  if (username) {
+    userGreeting.innerHTML = `Xin chào, <strong class="text-primary">${username}</strong>`;
+    if(userIconLink) userIconLink.href = "#"; // Hoặc trang profile nếu có
+  } else {
+    userGreeting.innerHTML = `Xin chào, <strong class="text-primary">Khách</strong>`;
+    if(userIconLink) userIconLink.href = "login.html";
+  }
+});
+</script>
+
+<script>
+  // Notification function
+  function showToast(message) {
+    const toast = document.getElementById("toast-notify");
+    toast.textContent = message;
+    toast.classList.remove("opacity-0", "pointer-events-none");
+    toast.classList.add("opacity-100");
+    setTimeout(() => {
+      toast.classList.add("opacity-0");
+      toast.classList.remove("opacity-100");
+    }, 1800);
+  }
+</script>
+<script id="cart-enhanced">
+  document.addEventListener("DOMContentLoaded", function () {
+    // Cart modal elements
+    const cartModal = document.getElementById("cart-modal");
+    const cartItemsDiv = document.getElementById("cart-items");
+    const cartTotalSpan = document.getElementById("cart-total");
+    const checkoutBtn = document.getElementById("checkout-btn");
+    const closeCartBtn = document.getElementById("close-cart");
+    const cartIconBtn = document.getElementById('cart-icon-btn');
+    const payBtn = document.getElementById("pay-btn");
+
+    // Helper: Get cart from localStorage
+    function getCart() {
+      return JSON.parse(localStorage.getItem("cart") || "[]");
+    }
+    // Helper: Save cart to localStorage
+    function saveCart(cart) {
+      localStorage.setItem("cart", JSON.stringify(cart));
+    }
+    // Helper: Format currency
+    function formatVND(amount) {
+      return amount.toLocaleString("vi-VN") + "đ";
+    }
+    // Show cart modal
+    if (cartIconBtn) {
+        cartIconBtn.addEventListener("click", function () {
+          renderCart();
+          cartModal.classList.remove("hidden");
+        });
+    }
+    // Close cart modal
+    if (closeCartBtn) {
+        closeCartBtn.addEventListener("click", function () {
+          cartModal.classList.add("hidden");
+        });
+    }
+    // Render cart items
+    function renderCart() {
+      const cart = getCart();
+      cartItemsDiv.innerHTML = "";
+      let total = 0;
+      if (cart.length === 0) {
+        cartItemsDiv.innerHTML = '<p class="text-gray-500 text-center">Giỏ hàng trống.</p>';
+      } else {
+        cart.forEach((item, idx) => {
+          const itemTotal = item.price * item.qty;
+          total += itemTotal;
+          cartItemsDiv.innerHTML += `
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="font-semibold">${item.name}</div>
+                <div class="text-sm text-gray-500 mb-2">${item.qty} x ${formatVND(item.price)}</div>
+              </div>
+              <button data-idx="${idx}" class="remove-item text-red-500 hover:underline text-sm">Xóa</button>
+            </div>
+          `;
+        });
+      }
+      cartTotalSpan.textContent = formatVND(total);
+      // Remove item
+      cartItemsDiv.querySelectorAll(".remove-item").forEach(btn => {
+        btn.onclick = function () {
+          const idx = +this.dataset.idx;
+          const cart = getCart();
+          cart.splice(idx, 1);
+          saveCart(cart);
+          renderCart();
+        };
+      });
+    }
+    // Checkout
+    if(checkoutBtn) {
+        checkoutBtn.addEventListener("click", function () {
+          if (getCart().length === 0) return alert("Giỏ hàng trống!");
+          alert("Thanh toán thành công! Cảm ơn bạn đã mua hàng.");
+          localStorage.removeItem("cart");
+          renderCart();
+          cartModal.classList.add("hidden");
+        });
+    }
+
+    // Thanh toán qua VNPay (giả lập)
+    if(payBtn) {
+        payBtn.addEventListener("click", function () {
+          if (getCart().length === 0) return alert("Giỏ hàng trống!");
+          showToast("Đang chuyển hướng tới VNPay...");
+          setTimeout(() => {
+            alert("Thanh toán VNPay thành công! Cảm ơn bạn đã mua hàng.");
+            localStorage.removeItem("cart");
+            renderCart();
+            cartModal.classList.add("hidden");
+          }, 1500);
+        });
+    }
+  });
+</script>
+<script id="show-customer-info">
+  document.addEventListener("DOMContentLoaded", function () {
+    // Check if user is logged in
+    const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+    const userIcon = document.querySelector(".ri-user-line");
+    const userDropdown = userIcon?.closest(".relative.group")?.querySelector(".absolute");
+    const cartIconBtn = document.getElementById("cart-icon-btn");
+
+    if (currentUser && userDropdown) {
+      // Show cart icon if logged in
+      if (cartIconBtn) cartIconBtn.style.display = "inline-block";
+      // Replace greeting and login/register links with user info
+      userDropdown.innerHTML = `
+        <div class="px-4 py-2 border-b border-gray-100">
+          <p class="text-sm text-gray-600">Xin chào,</p>
+          <p class="text-sm font-medium text-primary">${currentUser.name || currentUser.email || currentUser.phone}</p>
+        </div>
+        <a href="#" id="logout-btn" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+          <i class="ri-logout-box-line mr-2"></i>Đăng xuất
+        </a>
+      `;
+      document.getElementById("logout-btn").onclick = function () {
+        localStorage.removeItem("currentUser");
+        location.reload();
+      };
+    } else {
+      // Hide cart icon if not logged in
+      if (cartIconBtn) cartIconBtn.style.display = "none";
+      // Show sign in and sign up options when not logged in
+      if (userDropdown) {
+        userDropdown.innerHTML = `
+          <a href="login.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+            <i class="ri-login-box-line mr-2"></i>Đăng nhập
+          </a>
+          <a href="login.html#register" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+            <i class="ri-user-add-line mr-2"></i>Đăng ký
+          </a>
+        `;
+      }
+    }
+  });
+</script>
+<script id="product-detail-cart">
+document.addEventListener("DOMContentLoaded", function() {
+    const addToCartButton = document.getElementById('add-to-cart-detail-btn');
+    if (addToCartButton) {
+        addToCartButton.addEventListener('click', function() {
+            const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+            if (!currentUser) {
+                showToast("Vui lòng đăng nhập để mua hàng!");
+                setTimeout(() => { window.location.href = "login.html"; }, 1200);
+                return;
+            }
+
+            const name = document.querySelector('h1').textContent.trim();
+            const priceText = document.querySelector('.text-3xl.text-primary').textContent.replace(/[^\d]/g, "");
+            const price = parseInt(priceText, 10);
+            const quantity = parseInt(document.getElementById('quantity').value, 10);
+
+            let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+            const itemIndex = cart.findIndex(item => item.name === name);
+
+            if (itemIndex > -1) {
+                cart[itemIndex].qty += quantity;
+            } else {
+                cart.push({ name, price, qty: quantity });
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+            showToast(`Đã thêm ${quantity} sản phẩm vào giỏ hàng!`);
+
+            this.innerHTML = '<i class="ri-check-line mr-2"></i>Đã thêm vào giỏ';
+            this.classList.add("bg-green-500");
+            setTimeout(() => {
+                this.innerHTML = '<i class="ri-shopping-cart-line mr-2"></i>Thêm vào giỏ hàng';
+                this.classList.remove("bg-green-500");
+            }, 2000);
+        });
+    }
+});
+</script>
+<script src="assets/main.js"></script>
+
+</body></html>

@@ -1,0 +1,658 @@
+<!DOCTYPE html><html lang="vi"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kết Quả Tìm Kiếm - Trái Cây Sạch</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#10b981",
+              secondary: "#f59e0b",
+            },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <!-- Logo -->
+          <div class="flex items-center">
+            <a href="index.html" class="flex items-center">
+              <span class="text-2xl font-['Pacifico'] text-primary">logo</span>
+              <span class="ml-2 text-lg font-semibold text-gray-800">Trái Cây Sạch</span>
+            </a>
+          </div>
+          <!-- Search Bar -->
+          <div class="flex-1 max-w-lg mx-8">
+            <div class="relative">
+              <input type="text" id="search-input" placeholder="Tìm kiếm trái cây..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+              <div class="absolute inset-y-0 left-0 w-10 h-10 flex items-center justify-center">
+                <i class="ri-search-line text-gray-400"></i>
+              </div>
+            </div>
+          </div>
+          <!-- User Actions -->
+          <div class="flex items-center space-x-2">
+            <!-- Cart Icon -->
+            <button class="relative p-2 text-gray-600 hover:text-primary transition-colors" id="cart-icon-btn" style="display: none;">
+              <div class="w-6 h-6 flex items-center justify-center">
+                <i class="ri-shopping-cart-line text-xl"></i>
+              </div>
+            </button>
+            <!-- User Icon -->
+            <div class="relative group">
+              <a href="#" class="p-2 text-gray-600 hover:text-primary transition-colors">
+                <div class="w-6 h-6 flex items-center justify-center">
+                  <i class="ri-user-line text-xl"></i>
+                </div>
+              </a>
+              <div class="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                <!-- User dropdown content will be injected by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Search Results Section -->
+    <section class="py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Search Info -->
+        <div class="mb-8">
+          <div class="flex items-center justify-between flex-wrap gap-4">
+            <div>
+              <h1 class="text-2xl font-bold text-gray-900" id="search-title">
+                Kết quả tìm kiếm
+              </h1>
+              <p class="text-gray-600 mt-1" id="search-subtitle">
+                Đang tìm kiếm...
+              </p>
+            </div>
+            <div class="flex items-center space-x-4">
+              <!-- Sort Options -->
+              <select id="sort-select" class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                <option value="relevance">Liên quan nhất</option>
+                <option value="price-low">Giá thấp đến cao</option>
+                <option value="price-high">Giá cao đến thấp</option>
+                <option value="name">Tên A-Z</option>
+              </select>
+              <!-- View Toggle -->
+              <div class="flex border border-gray-300 rounded-lg">
+                <button id="grid-view" class="p-2 text-gray-600 hover:text-primary border-r border-gray-300">
+                  <i class="ri-grid-line"></i>
+                </button>
+                <button id="list-view" class="p-2 text-gray-600 hover:text-primary">
+                  <i class="ri-list-line"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="mb-8 p-4 bg-white rounded-lg shadow-sm">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="font-medium text-gray-700">Bộ lọc:</span>
+            <!-- Category Filter -->
+            <select id="category-filter" class="px-3 py-1 border border-gray-300 rounded text-sm">
+              <option value="">Tất cả danh mục</option>
+              <option value="nhap-khau">Trái cây nhập khẩu</option>
+              <option value="noi-dia">Trái cây nội địa</option>
+              <option value="theo-mua">Trái cây theo mùa</option>
+            </select>
+            <!-- Price Filter -->
+            <select id="price-filter" class="px-3 py-1 border border-gray-300 rounded text-sm">
+              <option value="">Tất cả mức giá</option>
+              <option value="0-50000">Dưới 50.000đ</option>
+              <option value="50000-100000">50.000đ - 100.000đ</option>
+              <option value="100000-200000">100.000đ - 200.000đ</option>
+              <option value="200000+">Trên 200.000đ</option>
+            </select>
+            <!-- Clear Filters -->
+            <button id="clear-filters" class="px-3 py-1 text-primary hover:text-primary/80 text-sm">
+              Xóa bộ lọc
+            </button>
+          </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading-state" class="text-center py-12">
+          <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+          <p class="mt-2 text-gray-600">Đang tìm kiếm...</p>
+        </div>
+
+        <!-- No Results -->
+        <div id="no-results" class="text-center py-12 hidden">
+          <i class="ri-search-line text-6xl text-gray-300 mb-4"></i>
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">Không tìm thấy kết quả</h3>
+          <p class="text-gray-600 mb-6">Thử tìm kiếm với từ khóa khác hoặc xem các sản phẩm nổi bật.</p>
+          <a href="index.html" class="bg-primary hover:bg-primary/90 text-white px-6 py-2 rounded-button transition-colors">
+            Về trang chủ
+          </a>
+        </div>
+
+        <!-- Results Grid -->
+        <div id="results-container">
+          <div id="results-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Products will be inserted here -->
+          </div>
+          <div id="results-list" class="space-y-4 hidden">
+            <!-- List view products will be inserted here -->
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div id="pagination" class="flex justify-center mt-12 hidden">
+          <div class="flex items-center space-x-2">
+            <button id="prev-page" class="px-3 py-2 border border-gray-300 rounded-lg text-gray-600 hover:text-primary disabled:opacity-50 disabled:cursor-not-allowed">
+              <i class="ri-arrow-left-line"></i>
+            </button>
+            <div id="page-numbers" class="flex space-x-1">
+              <!-- Page numbers will be inserted here -->
+            </div>
+            <button id="next-page" class="px-3 py-2 border border-gray-300 rounded-lg text-gray-600 hover:text-primary disabled:opacity-50 disabled:cursor-not-allowed">
+              <i class="ri-arrow-right-line"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    
+  
+  
+  
+  <footer style="text-align:center; padding:20px; background:#1a202c; color:#fff; font-size:16px;">
+    © 2025 Trái Cây Sạch.<br>
+    Một sản phẩm của Long và Hùng.<br>
+    Tất cả quyền được bảo lưu.
+  </footer>
+
+
+
+
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center hidden">
+      <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6 relative">
+        <button id="close-cart" class="absolute top-2 right-2 text-gray-400 hover:text-primary text-2xl">×</button>
+        <h2 class="text-xl font-bold mb-4 text-primary">Giỏ Hàng</h2>
+        <div id="cart-items" class="space-y-4 max-h-60 overflow-y-auto"></div>
+        <div class="flex justify-between items-center mt-6 border-t pt-4">
+          <span class="font-semibold">Tổng cộng:</span>
+          <span id="cart-total" class="text-lg font-bold text-primary">0đ</span>
+        </div>
+        <button id="checkout-btn" class="w-full mt-4 bg-secondary hover:bg-secondary/90 text-white py-2 rounded-button font-semibold transition-colors">
+          Thanh toán
+        </button>
+      </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-notify" class="fixed top-6 right-6 z-[9999] bg-primary text-white px-6 py-3 rounded-lg shadow-lg flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300"></div>
+
+    <script>
+      // All products database
+      const ALL_PRODUCTS = [
+        {
+          id: 1,
+          name: "Xoài Cát Hòa Lộc",
+          price: 89000,
+          image: "images/XoaiCatHoaiLoc.jpg",
+          weight: "1kg",
+          category: "noi-dia",
+          keywords: ["xoài", "cát", "hòa lộc", "tráng miệng", "ngọt"]
+        },
+        {
+          id: 2,
+          name: "Bơ Sáp Đắk Lắk",
+          price: 65000,
+          image: "images/BoSapDakLak.jpg",
+          weight: "500g",
+          category: "noi-dia",
+          keywords: ["bơ", "sáp", "đắk lắk", "béo", "dinh dưỡng"]
+        },
+        {
+          id: 3,
+          name: "Dâu Tây Đà Lạt",
+          price: 120000,
+          image: "images/DauTayDaLat.jpg",
+          weight: "250g",
+          category: "noi-dia",
+          keywords: ["dâu tây", "đà lạt", "tươi", "vitamin c", "chua ngọt"]
+        },
+        {
+          id: 4,
+          name: "Thanh Long Ruột Đỏ",
+          price: 45000,
+          image: "images/ThanhLongRuotDo.jpg",
+          weight: "1kg",
+          category: "noi-dia",
+          keywords: ["thanh long", "ruột đỏ", "dragon fruit", "mát", "ít đường"]
+        },
+        {
+          id: 5,
+          name: "Cam Sành Hòa Bình",
+          price: 35000,
+          image: "images/CamSanhHoaBinh.jpg",
+          weight: "1kg",
+          category: "noi-dia",
+          keywords: ["cam", "sành", "hòa bình", "vitamin c", "tươi mát"]
+        },
+        {
+          id: 6,
+          name: "Nho Tím Không Hạt",
+          price: 95000,
+          image: "images/NhoTimKhongHat.jpg",
+          weight: "500g",
+          category: "nhap-khau",
+          keywords: ["nho", "tím", "không hạt", "ngọt", "chống oxy hóa"]
+        },
+        {
+          id: 7,
+          name: "Táo Envy New Zealand",
+          price: 180000,
+          image: "images/TaoEnvyNewZealand.jpg",
+          weight: "1kg",
+          category: "nhap-khau",
+          keywords: ["táo", "envy", "new zealand", "giòn", "ngọt", "cao cấp"]
+        },
+        {
+          id: 8,
+          name: "Chuối Tiêu Hữu Cơ",
+          price: 25000,
+          image: "images/ChuoiTieuHuuCo.jpg",
+          weight: "1 nải",
+          category: "noi-dia",
+          keywords: ["chuối", "tiêu", "hữu cơ", "potassium", "năng lượng"]
+        }
+      ];
+
+      // Search and display functions
+      let currentProducts = [];
+      let currentPage = 1;
+      const productsPerPage = 8;
+      let currentView = 'grid';
+
+      function getUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+        return {
+          query: params.get('q') || '',
+          category: params.get('category') || '',
+          minPrice: params.get('minPrice') || '',
+          maxPrice: params.get('maxPrice') || ''
+        };
+      }
+
+      function updateUrl(params) {
+        const url = new URL(window.location);
+        Object.keys(params).forEach(key => {
+          if (params[key]) {
+            url.searchParams.set(key, params[key]);
+          } else {
+            url.searchParams.delete(key);
+          }
+        });
+        window.history.pushState({}, '', url);
+      }
+
+      function searchProducts(query, filters = {}) {
+        const searchTerms = query.toLowerCase().split(' ').filter(term => term.length > 0);
+        
+        return ALL_PRODUCTS.filter(product => {
+          // Text search
+          let matchesSearch = true;
+          if (searchTerms.length > 0) {
+            matchesSearch = searchTerms.some(term => 
+              product.name.toLowerCase().includes(term) ||
+              product.keywords.some(keyword => keyword.includes(term))
+            );
+          }
+
+          // Category filter
+          let matchesCategory = true;
+          if (filters.category) {
+            matchesCategory = product.category === filters.category;
+          }
+
+          // Price filter
+          let matchesPrice = true;
+          if (filters.minPrice !== undefined || filters.maxPrice !== undefined) {
+            const minPrice = filters.minPrice || 0;
+            const maxPrice = filters.maxPrice || Infinity;
+            matchesPrice = product.price >= minPrice && product.price <= maxPrice;
+          }
+
+          return matchesSearch && matchesCategory && matchesPrice;
+        });
+      }
+
+      function formatVND(amount) {
+        return amount.toLocaleString("vi-VN") + "đ";
+      }
+
+      function renderProductCard(product) {
+        return `
+          <div class="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden group cursor-pointer" data-product-id="${product.id}">
+            <div class="relative">
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                class="w-full h-48 object-cover object-top group-hover:scale-105 transition-transform duration-300"
+              />
+              <span class="absolute top-2 left-2 bg-primary text-white text-xs px-2 py-1 rounded-sm font-medium">
+                Organic
+              </span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-gray-900 mb-1">${product.name}</h3>
+              <p class="text-sm text-gray-600 mb-2">${product.weight}</p>
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-bold text-primary">${formatVND(product.price)}</span>
+                <button class="bg-primary hover:bg-primary/90 text-white px-3 py-1 rounded-button text-sm transition-colors add-to-cart-btn" data-product-id="${product.id}">
+                  <i class="ri-add-line mr-1"></i>
+                  Thêm
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderProductListItem(product) {
+        return `
+          <div class="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden flex cursor-pointer" data-product-id="${product.id}">
+            <div class="relative w-32 h-32 flex-shrink-0">
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-2 left-2 bg-primary text-white text-xs px-2 py-1 rounded-sm font-medium">
+                Organic
+              </span>
+            </div>
+            <div class="flex-1 p-4 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-gray-900 mb-1">${product.name}</h3>
+                <p class="text-sm text-gray-600 mb-2">${product.weight}</p>
+                <span class="text-lg font-bold text-primary">${formatVND(product.price)}</span>
+              </div>
+              <button class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-button transition-colors add-to-cart-btn" data-product-id="${product.id}">
+                <i class="ri-add-line mr-1"></i>
+                Thêm vào giỏ
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderResults(products, view = 'grid') {
+        const gridContainer = document.getElementById('results-grid');
+        const listContainer = document.getElementById('results-list');
+        
+        if (view === 'grid') {
+          gridContainer.classList.remove('hidden');
+          listContainer.classList.add('hidden');
+          gridContainer.innerHTML = products.map(renderProductCard).join('');
+        } else {
+          gridContainer.classList.add('hidden');
+          listContainer.classList.remove('hidden');
+          listContainer.innerHTML = products.map(renderProductListItem).join('');
+        }
+
+        // Add event listeners for add to cart buttons
+        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+          btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const productId = parseInt(this.dataset.productId);
+            const product = ALL_PRODUCTS.find(p => p.id === productId);
+            addToCart(product);
+          });
+        });
+      }
+
+      function sortProducts(products, sortBy) {
+        const sorted = [...products];
+        switch (sortBy) {
+          case 'price-low':
+            return sorted.sort((a, b) => a.price - b.price);
+          case 'price-high':
+            return sorted.sort((a, b) => b.price - a.price);
+          case 'name':
+            return sorted.sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+          default:
+            return sorted;
+        }
+      }
+
+      function updateSearchResults() {
+        const params = getUrlParams();
+        const query = document.getElementById('search-input').value || params.query;
+        
+        // Get filter values
+        const categoryFilter = document.getElementById('category-filter').value;
+        const priceFilter = document.getElementById('price-filter').value;
+        
+        let filters = {};
+        
+        if (categoryFilter) {
+          filters.category = categoryFilter;
+        }
+        
+        if (priceFilter) {
+          if (priceFilter === '0-50000') {
+            filters.minPrice = 0;
+            filters.maxPrice = 50000;
+          } else if (priceFilter === '50000-100000') {
+            filters.minPrice = 50000;
+            filters.maxPrice = 100000;
+          } else if (priceFilter === '100000-200000') {
+            filters.minPrice = 100000;
+            filters.maxPrice = 200000;
+          } else if (priceFilter === '200000+') {
+            filters.minPrice = 200000;
+          }
+        }
+
+        // Search products
+        let results = searchProducts(query, filters);
+        
+        // Sort results
+        const sortBy = document.getElementById('sort-select').value;
+        results = sortProducts(results, sortBy);
+        
+        currentProducts = results;
+        
+        // Update UI
+        document.getElementById('loading-state').classList.add('hidden');
+        
+        if (results.length === 0) {
+          document.getElementById('no-results').classList.remove('hidden');
+          document.getElementById('results-container').classList.add('hidden');
+        } else {
+          document.getElementById('no-results').classList.add('hidden');
+          document.getElementById('results-container').classList.remove('hidden');
+          renderResults(results, currentView);
+        }
+        
+        // Update search info
+        const searchTitle = document.getElementById('search-title');
+        const searchSubtitle = document.getElementById('search-subtitle');
+        
+        if (query) {
+          searchTitle.textContent = `Kết quả cho "${query}"`;
+          searchSubtitle.textContent = `Tìm thấy ${results.length} sản phẩm`;
+        } else {
+          searchTitle.textContent = 'Tất cả sản phẩm';
+          searchSubtitle.textContent = `${results.length} sản phẩm`;
+        }
+
+        // Update URL
+        updateUrl({
+          q: query,
+          category: categoryFilter,
+          priceFilter: priceFilter
+        });
+      }
+
+      // Cart functionality
+      function getCart() {
+        return JSON.parse(localStorage.getItem("cart") || "[]");
+      }
+
+      function saveCart(cart) {
+        localStorage.setItem("cart", JSON.stringify(cart));
+      }
+
+      function addToCart(product) {
+        let cart = getCart();
+        const existingItem = cart.find(item => item.name === product.name);
+        
+        if (existingItem) {
+          existingItem.qty += 1;
+        } else {
+          cart.push({
+            name: product.name,
+            price: product.price,
+            qty: 1
+          });
+        }
+        
+        saveCart(cart);
+        showToast("Đã thêm vào giỏ hàng!");
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById("toast-notify");
+        toast.textContent = message;
+        toast.classList.remove("opacity-0", "pointer-events-none");
+        toast.classList.add("opacity-100");
+        setTimeout(() => {
+          toast.classList.add("opacity-0");
+          toast.classList.remove("opacity-100");
+        }, 1800);
+      }
+
+      // Initialize page
+      document.addEventListener('DOMContentLoaded', function() {
+        const params = getUrlParams();
+        
+        // Set initial search value
+        if (params.query) {
+          document.getElementById('search-input').value = params.query;
+        }
+
+        // Set initial filter values
+        if (params.category) {
+          document.getElementById('category-filter').value = params.category;
+        }
+
+        // Event listeners
+        document.getElementById('search-input').addEventListener('input', function() {
+          clearTimeout(this.searchTimeout);
+          this.searchTimeout = setTimeout(updateSearchResults, 300);
+        });
+
+        document.getElementById('search-input').addEventListener('keypress', function(e) {
+          if (e.key === 'Enter') {
+            updateSearchResults();
+          }
+        });
+
+        document.getElementById('sort-select').addEventListener('change', updateSearchResults);
+        document.getElementById('category-filter').addEventListener('change', updateSearchResults);
+        document.getElementById('price-filter').addEventListener('change', updateSearchResults);
+
+        document.getElementById('clear-filters').addEventListener('click', function() {
+          document.getElementById('category-filter').value = '';
+          document.getElementById('price-filter').value = '';
+          updateSearchResults();
+        });
+
+        // View toggle
+        document.getElementById('grid-view').addEventListener('click', function() {
+          currentView = 'grid';
+          this.classList.add('text-primary');
+          document.getElementById('list-view').classList.remove('text-primary');
+          if (currentProducts.length > 0) {
+            renderResults(currentProducts, 'grid');
+          }
+        });
+
+        document.getElementById('list-view').addEventListener('click', function() {
+          currentView = 'list';
+          this.classList.add('text-primary');
+          document.getElementById('grid-view').classList.remove('text-primary');
+          if (currentProducts.length > 0) {
+            renderResults(currentProducts, 'list');
+          }
+        });
+
+        // Initialize with grid view active
+        document.getElementById('grid-view').classList.add('text-primary');
+
+        // Load initial results
+        updateSearchResults();
+
+        // User authentication check
+        const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+        const userDropdown = document.querySelector(".relative.group .absolute");
+        const cartIconBtn = document.getElementById("cart-icon-btn");
+
+        if (currentUser && userDropdown) {
+          if (cartIconBtn) cartIconBtn.style.display = "inline-block";
+          userDropdown.innerHTML = `
+            <div class="px-4 py-2 border-b border-gray-100">
+              <p class="text-sm text-gray-600">Xin chào,</p>
+              <p class="text-sm font-medium text-primary">${currentUser.name || currentUser.email || currentUser.phone}</p>
+            </div>
+            <a href="#" id="logout-btn" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+              <i class="ri-logout-box-line mr-2"></i>Đăng xuất
+            </a>
+          `;
+          document.getElementById("logout-btn").onclick = function () {
+            localStorage.removeItem("currentUser");
+            location.href = "index.html";
+          };
+        } else {
+          if (cartIconBtn) cartIconBtn.style.display = "none";
+          if (userDropdown) {
+            userDropdown.innerHTML = `
+              <a href="login.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                <i class="ri-login-box-line mr-2"></i>Đăng nhập
+              </a>
+              <a href="login.html#register" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                <i class="ri-user-add-line mr-2"></i>Đăng ký
+              </a>
+            `;
+          }
+        }
+      });
+    </script>
+  
+</body></html>
